@@ -1,14 +1,22 @@
 #:schema https://raw.githubusercontent.com/zshsetup/pmg/main/schema.json
 
-min_glibc = "2.30"
+# the release builds against glibc 2.17
+min_glibc = "2.17"
 deps = ["openssh", "curl", "jq"]
 bin = { ssj = "ssj" }
-man = ["ssj.1"]
+# ssj takes the commands for the sessions under these names, so they link to the command of the
+# version
+links.ssjs = "ssj@{{ tag }}"
+links.ssj-sessions = "ssj@{{ tag }}"
+man = ["ssj.1", "ssjs.1"]
 completions.ssj.zsh = "completions/_ssj"
 completions.ssj.bash = "completions/ssj.bash"
 completions.ssj.fish = "completions/ssj.fish"
+completions.ssjs.zsh = "completions/_ssjs"
+completions.ssjs.bash = "completions/ssjs.bash"
+completions.ssjs.fish = "completions/ssjs.fish"
 
-test = "{{ cmd }} --version"
+test = '''{{ cmd }} --version && {{ cmds["ssjs"] }} --help | grep -q attach'''
 
 [external]
 # none, as no package manager has it
