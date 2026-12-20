@@ -1,0 +1,21 @@
+#:schema https://raw.githubusercontent.com/zshsetup/pmg/main/schema.json
+# virtual machine runner for the Virtualization framework of macOS
+
+platforms = ["macos_arm64"]
+bin = { vfkit = "{{ asset }}" }
+
+test = "{{ cmd }} --version"
+
+[external]
+brew = "vfkit"
+# not apt, apk, dnf, or yum, which are not for macOS
+
+[release]
+type = "github"
+repo = "crc-org/vfkit"
+
+[download]
+type = "github"
+
+[assets]
+macos_arm64 = "vfkit"

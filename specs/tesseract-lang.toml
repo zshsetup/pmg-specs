@@ -1,0 +1,26 @@
+#:schema https://raw.githubusercontent.com/zshsetup/pmg/main/schema.json
+# fast LSTM traineddata models for Tesseract OCR, matching the tesseract-lang formula of Homebrew
+
+content = true
+keep = ["*.traineddata", "script/*.traineddata"]
+env = { TESSDATA_PREFIX = "{{ dir }}" }
+
+test = 'test -s "{{ dir }}/eng.traineddata" && test -s "{{ dir }}/osd.traineddata"'
+
+[external]
+# none, so that pmg installs it into a known dir for TESSDATA_PREFIX on every host
+
+[release]
+type = "github"
+repo = "tesseract-ocr/tessdata_fast"
+
+[download]
+type = "url"
+url = "https://github.com/tesseract-ocr/tessdata_fast/archive/refs/tags/{{ asset }}"
+
+[assets]
+glibc_x64 = "{{ tag }}.tar.gz"
+glibc_arm64 = "{{ tag }}.tar.gz"
+musl_x64 = "{{ tag }}.tar.gz"
+musl_arm64 = "{{ tag }}.tar.gz"
+macos_arm64 = "{{ tag }}.tar.gz"

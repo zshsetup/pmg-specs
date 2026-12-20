@@ -1,0 +1,23 @@
+#:schema https://raw.githubusercontent.com/zshsetup/pmg/main/schema.json
+# the release has no musl builds, and its glibc builds need glibc 2.35 and OpenSSL 3
+
+min_glibc = "2.35"
+platforms = ["glibc_x64", "glibc_arm64", "macos_arm64"]
+bin = { foffice = "foffice" }
+
+test = "{{ cmd }} --version"
+
+[external]
+# none, as no package manager has it
+
+[release]
+type = "github"
+repo = "f-hq/f-office"
+
+[download]
+type = "github"
+
+[assets]
+glibc_x64 = "foffice-{{ tag }}-x86_64-unknown-linux-gnu.tar.gz"
+glibc_arm64 = "foffice-{{ tag }}-aarch64-unknown-linux-gnu.tar.gz"
+macos_arm64 = "foffice-{{ tag }}-aarch64-apple-darwin.tar.gz"

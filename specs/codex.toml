@@ -1,0 +1,30 @@
+#:schema https://raw.githubusercontent.com/zshsetup/pmg/main/schema.json
+# the Linux packages are static musl builds, which run on glibc hosts, too; codex finds its
+# bundled helpers relative to its binary, so the archive is the package dir and bin links into it
+
+content = true
+links.codex = "{{ dir }}/bin/codex"
+# the symlink in bin points to the final package dir, so completions run the staged binary
+completions.codex.zsh.cmd = '"$CONTENT/bin/codex" completion zsh'
+completions.codex.bash.cmd = '"$CONTENT/bin/codex" completion bash'
+completions.codex.fish.cmd = '"$CONTENT/bin/codex" completion fish'
+
+test = "{{ cmd }} --version"
+
+[external]
+brew = "codex"
+# not apt, apk, dnf, or yum, which lack it
+
+[release]
+type = "github"
+repo = "openai/codex"
+
+[download]
+type = "github"
+
+[assets]
+glibc_x64 = "codex-package-x86_64-unknown-linux-musl.tar.zst"
+glibc_arm64 = "codex-package-aarch64-unknown-linux-musl.tar.zst"
+musl_x64 = "codex-package-x86_64-unknown-linux-musl.tar.zst"
+musl_arm64 = "codex-package-aarch64-unknown-linux-musl.tar.zst"
+macos_arm64 = "codex-package-aarch64-apple-darwin.tar.zst"

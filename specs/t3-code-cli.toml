@@ -1,0 +1,30 @@
+#:schema https://raw.githubusercontent.com/zshsetup/pmg/main/schema.json
+# the release has no musl builds, and its glibc builds need glibc 2.28 and libatomic
+
+min_glibc = "2.28"
+platforms = ["glibc_x64", "glibc_arm64", "macos_arm64"]
+content = true
+check = { cmd = ["t3", "--version"] }
+# t3 resolves bundled helpers from argv0 rather than realpath, so bin gets a wrapper instead of a
+# symlink
+post_install = '''
+printf '#!/bin/sh\nexec "%s/t3" "$@"\n' "{{ dir }}" > "$PREFIX/bin/t3"
+chmod +x "$PREFIX/bin/t3"
+'''
+
+test = "{{ cmd }} --version"
+
+[external]
+# none, as no package manager has the CLI (the Homebrew cask t3-code is the desktop app)
+
+[release]
+type = "github"
+repo = "pingdotgg/t3code"
+
+[download]
+type = "github"
+
+[assets]
+glibc_x64 = "t3-{{ version }}-linux-x64.tar.gz"
+glibc_arm64 = "t3-{{ version }}-linux-arm64.tar.gz"
+macos_arm64 = "t3-{{ version }}-darwin-arm64.tar.gz"
